@@ -1,0 +1,2 @@
+# insa-rasprack-deployment
+Ansible
