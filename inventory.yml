@@ -1,0 +1,14 @@
+all:
+  children:
+    raspberry-others:
+      hosts:
+        192.168.50.10[2:7]:
+
+    margaret-h:
+      hosts:
+        192.168.50.101:
+
+    rasprack-prod:
+      children:
+        raspberry-others:
+        margaret-h:

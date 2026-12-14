@@ -1,0 +1,12 @@
+- name: Initial installation
+  hosts: rasprack-prod
+  become: yes
+  roles:
+    - role: docker
+      tags: docker
+    - role: omzsh
+      tags: omzsh
+    - role: utils
+      tags: utils
+    - role: beszel_agent
+      tags: beszel

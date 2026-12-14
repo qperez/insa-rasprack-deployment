@@ -1,0 +1,5 @@
+---
+user_raspberry: "raspberry"
+user_home: "/home/{{ user_raspberry }}"
+zsh_custom: "{{ user_home }}/.oh-my-zsh/custom"
+plugins: "{{ zsh_plugins | default(['git', 'zsh-syntax-highlighting']) }}"

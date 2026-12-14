@@ -1,0 +1,55 @@
+---
+- name: Update apt cache
+  apt:
+    update_cache: yes
+
+- name: Install required packages
+  apt:
+    name:
+      - zsh
+      - git
+      - curl
+    state: present
+
+- name: Check if Oh My Zsh is installed
+  stat:
+    path: "{{ user_home }}/.oh-my-zsh"
+  register: ohmyzsh
+
+- name: Install Oh My Zsh (unattended)
+  become: false
+  shell: |
+    sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
+  args:
+    creates: "{{ user_home }}/.oh-my-zsh"
+  when: not ohmyzsh.stat.exists
+
+- name: Install zsh-syntax-highlighting plugin
+  become: false
+  git:
+    repo: https://github.com/zsh-users/zsh-syntax-highlighting.git
+    dest: "{{ zsh_custom }}/plugins/zsh-syntax-highlighting"
+    depth: 1
+
+- name: Enable plugin in .zshrc
+  become: false
+  lineinfile:
+    path: "{{ user_home }}/.zshrc"
+    regexp: '^plugins='
+    line: 'plugins=(git zsh-syntax-highlighting)'
+    backrefs: yes
+
+- name: Change Default theme to Gentoo
+  ansible.builtin.lineinfile:
+    path: "{{ user_home }}/.zshrc"
+    regexp: '^ZSH_THEME='
+    line: 'ZSH_THEME="gentoo"'
+    state: present
+
+- name: Add line bashrc for automatically launching zsh
+  ansible.builtin.lineinfile:
+    path: "{{ user_home }}/.bashrc"
+    line: 'exec zsh'
+    state: present
+    insertafter: EOF  # Ajoute la ligne à la fin du fichier
+  become: no

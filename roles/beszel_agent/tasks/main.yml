@@ -1,0 +1,15 @@
+---
+- name: Deploy Beszel agent container
+  community.docker.docker_container:
+    name: beszel-agent
+    image: henrygd/beszel-agent:latest
+    pull: always
+    restart_policy: unless-stopped
+    network_mode: host
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /opt/beszel-agent:/var/lib/beszel-agent
+    env:
+      KEY: "{{ beszel_agent_key }}"
+      HUB_URL: "{{ beszel_agent_hub_url }}"
+      TOKEN: "{{ beszel_agent_token }}"
