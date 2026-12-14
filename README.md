@@ -17,11 +17,10 @@ The `site.yaml` playbook applies the following roles to the `rasprack-prod` grou
 
 The inventory is defined in `inventory.yml`:
 
-| Group              | Addresses              | Part of `rasprack-prod` |
-|--------------------|------------------------|-------------------------|
-| `raspberry-others` | 192.168.50.106 and 107 | yes |
-| `margaret-h`       | 192.168.50.101         | yes |
-| `rasprack-102`     | 192.168.50.102         | no  |
+| Group              | Addresses                | Part of `rasprack-prod` |
+|--------------------|--------------------------|-------------------------|
+| `raspberry-others` | 192.168.50.102 to 107    | yes |
+| `margaret-h`       | 192.168.50.101           | yes |
 
 ## Requirements
 
@@ -85,14 +84,6 @@ Target a single machine:
 
 ```sh
 ansible-playbook -i inventory.yml site.yaml --limit 192.168.50.101 -u raspberry -k -K
-```
-
-### Machine 192.168.50.102
-
-It is not covered by `site.yaml`. A separate playbook installs Docker only:
-
-```sh
-ansible-playbook -i inventory.yml standalone/deploy-docker-192.168.50.102.yml -u raspberry -k -K
 ```
 
 ## Checking the deployment
